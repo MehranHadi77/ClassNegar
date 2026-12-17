@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f1326">
+<title>کلاس‌نگار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f9,#0a0c16);--card:light-dark(#fff,#141729);--ink:light-dark(#121420,#e8e9f3);--mut:light-dark(#5d6275,#9ea2b8);--line:light-dark(#e3e5ef,#272a44);--ac:#2b3ae0;--acT:light-dark(#2b3ae0,#a3abff);--ac2:light-dark(#eceeff,#1f2350);--deck:#0f1326;--rec:#ff3b4e;--ok:#12b76a;--warnBg:light-dark(#fff5e6,#33260f);--bad:light-dark(#c62828,#ff8a80);--sh:0 1px 2px rgba(15,19,38,.06),0 8px 24px rgba(15,19,38,.06)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit}
+svg{flex:none}
+.hide{display:none!important}
+:focus-visible{outline:3px solid #f5a524;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-mic" viewBox="0 0 24 24"><path fill="currentColor" d="M12 15a4 4 0 0 0 4-4V6a4 4 0 1 0-8 0v5a4 4 0 0 0 4 4Zm7-4a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V20H8a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2h-3v-2.08A7 7 0 0 0 19 11Z"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Zm7.4-3.2c0-.5 0-.9-.1-1.3l2-1.6-2-3.4-2.4.9a7.6 7.6 0 0 0-2.2-1.3L14.3 3h-4l-.4 2.3c-.8.3-1.5.7-2.2 1.3l-2.4-.9-2 3.4 2 1.6a7.7 7.7 0 0 0 0 2.6l-2 1.6 2 3.4 2.4-.9c.7.6 1.4 1 2.2 1.3l.4 2.3h4l.4-2.3c.8-.3 1.5-.7 2.2-1.3l2.4.9 2-3.4-2-1.6c.1-.4.1-.8.1-1.3Z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M9 9h10v12H9zM5 15H4V3h11v1"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h3"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2Zm7 12 .9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9L19 14Z"/></symbol>
+</svg>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top>div{max-width:920px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;margin-inline-end:auto}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--ac);color:#fff;display:grid;place-items:center}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px;background:var(--ac2);color:var(--acT);white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.rec{background:color-mix(in srgb,var(--rec) 14%,transparent);color:var(--rec)}
+.pill.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.pill.warn{background:var(--warnBg);color:#d58a00}
+.pill.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+main{max-width:920px;margin:auto;padding:16px 16px 60px}
+</style>
+<header class="top"><div>
+<div class="brand"><span class="logo"><svg width="20" height="20"><use href="#i-mic"/></svg></span>کلاس‌نگار</div>
+<span class="pill" id="pill">آماده</span>
+<button class="ib" id="btnSet" aria-label="تنظیمات"><svg width="22" height="22"><use href="#i-gear"/></svg></button>
+</div></header>
+<main>
+
+<style>
+.alert{background:var(--warnBg);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-weight:500}
+.deck{background:radial-gradient(130% 90% at 50% 0%,#1d2668 0%,#0f1326 62%);color:#e8eaff;border-radius:24px;padding:24px 18px 20px;text-align:center;box-shadow:0 20px 50px rgba(15,19,38,.25)}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.09);border-radius:99px;padding:5px 14px;font-size:13.5px;font-weight:700;color:#c5cbf7}
+.recbtn{width:112px;height:112px;border-radius:50%;border:0;background:var(--rec);color:#fff;display:grid;place-items:center;margin:20px auto 6px;cursor:pointer;box-shadow:0 0 0 10px rgba(255,59,78,.14),0 10px 30px rgba(255,59,78,.35);transition:transform .15s}
+.recbtn:active{transform:scale(.96)}
+.recbtn.on{animation:pulse 1.6s infinite}
+.recbtn:disabled{opacity:.5;cursor:not-allowed}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,59,78,.55)}100%{box-shadow:0 0 0 26px rgba(255,59,78,0)}}
+.rlabel{font-weight:700;color:#c5cbf7}
+.timer{font-size:44px;font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums;direction:ltr;line-height:1.2;margin-top:4px}
+#wave{display:block;width:100%;height:56px;margin:10px 0 2px}
+.heard{min-height:30px;color:#fff;font-size:17px;opacity:.9;padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toggles{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:10px}
+.sw{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:500;min-height:44px}
+.sw input{appearance:none;-webkit-appearance:none;width:46px;height:26px;border-radius:99px;background:rgba(255,255,255,.22);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:right .2s}
+.sw input:checked{background:var(--ok)}
+.sw input:checked::after{right:23px}
+.sw input:disabled{opacity:.5}
+.diagbtn{margin-top:12px;min-height:44px;padding:4px 14px;border-radius:10px;border:1px dashed rgba(197,203,247,.45);background:transparent;color:#c5cbf7;font-weight:700;cursor:pointer}
+</style>
+<div class="alert hide" id="noSR"><strong>این مرورگر تشخیص گفتار ندارد.</strong> این صفحه را در <b>Google Chrome</b> باز کنید. تا آن موقع می‌توانید در کادر «متن نهایی» با میکروفون کیبورد Gboard تایپ صوتی کنید.</div>
+<div class="alert hide" id="insecure"><strong>مرورگر اجازهٔ میکروفون نمی‌دهد.</strong> این فایل از حافظهٔ دستگاه یا داخل یک برنامهٔ دیگر (مثل تلگرام) باز شده است. صفحه باید از یک آدرس https و در Chrome باز شود؛ راهنمای پایین صفحه را ببینید.</div>
+<div class="alert hide" id="inapp"><strong>این صفحه داخل یک برنامهٔ دیگر باز شده است</strong> (مثل تلگرام یا مدیر فایل) و آنجا میکروفون کار نمی‌کند. از منوی ⋮ بالای صفحه گزینهٔ «باز کردن در Chrome» را بزنید.</div>
+<section class="deck" aria-label="ضبط">
+<span class="badge"><svg width="16" height="16"><use href="#i-spark"/></svg>بدون نیاز به کلید — موتور گفتار گوگل</span>
+<button class="recbtn" id="btnRec" aria-label="شروع"><svg width="42" height="42" id="recIcon"><use href="#i-mic"/></svg></button>
+<div class="rlabel" id="recLabel">برای شروع نوشتن بزنید</div>
+<div class="timer" id="timer">00:00</div>
+<canvas id="wave" aria-hidden="true"></canvas>
+<div class="heard" id="heard" aria-live="polite"></div>
+<div class="toggles">
+<label class="sw"><input type="checkbox" id="saveAudio"> فایل صدا هم ذخیره شود</label>
+<label class="sw"><input type="checkbox" id="keepAwake" checked> صفحه روشن بماند</label>
+</div>
+<button class="diagbtn" id="btnDiag">میکروفون کار نمی‌کند؟ عیب‌یابی</button>
+</section>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px;box-shadow:var(--sh)}
+.ch{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:6px}
+.ch h2{margin:0;font-size:20px;display:flex;align-items:center;gap:10px;margin-inline-end:auto}
+.num{width:30px;height:30px;border-radius:9px;background:var(--ac2);color:var(--acT);display:grid;place-items:center;font-size:15px;font-weight:800}
+.sub{color:var(--mut);font-size:14.5px;margin:0 0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:12px;border:1px solid var(--ac);background:var(--ac);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.sec{background:transparent;color:var(--acT);border-color:color-mix(in srgb,var(--acT) 45%,transparent)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink);padding:8px 12px}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.livebox{min-height:220px;max-height:60vh;overflow:auto;font-size:18px;line-height:2.15;padding:4px 2px;overscroll-behavior:contain}
+.livebox p{margin:0 0 12px}
+.ts{display:inline-block;direction:ltr;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;background:var(--ac2);color:var(--acT);border-radius:7px;padding:0 7px;margin-left:8px;vertical-align:2px}
+.gap{display:block;text-align:center;color:var(--mut);font-size:13px;margin:4px 0 12px}
+.int{color:var(--mut)}
+.empty{color:var(--mut);text-align:center;padding:52px 10px;font-size:15.5px}
+.src{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:var(--bg);border-radius:14px;padding:10px 14px;margin-top:12px}
+.src strong{margin-inline-end:auto}
+audio{width:100%;margin-top:8px;height:44px}
+</style>
+<section class="card">
+<div class="ch"><h2><span class="num">۱</span>متن زنده</h2><span class="pill" id="livePill">خاموش</span>
+<button class="btn ghost" id="btnClear" aria-label="پاک کردن متن"><svg width="18" height="18"><use href="#i-trash"/></svg></button></div>
+<p class="sub">هر جمله‌ای که شنیده شود، همین‌جا با زمانش نوشته می‌شود و خودکار ذخیره می‌ماند.</p>
+<div class="livebox" id="liveBox"><div class="empty" id="liveEmpty">با زدن دکمهٔ قرمز، متن اینجا ظاهر می‌شود.</div><div id="liveText"></div></div>
+<div id="srcUI" class="hide"><div class="src"><strong id="srcName">فایل صدای کلاس</strong><span class="sub" id="srcInfo" style="margin:0"></span><button class="btn ghost" id="btnSaveAudio"><svg width="18" height="18"><use href="#i-down"/></svg>دانلود صدا</button></div><audio id="player" controls></audio></div>
+</section>
+
+<style>
+textarea{width:100%;font-size:16.5px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);resize:vertical;line-height:2.05}
+#final{min-height:260px;margin-top:10px}
+.claude{background:var(--ac2);border-radius:16px;padding:14px 16px;margin-top:16px}
+.claude h3{margin:0 0 4px;font-size:17px;display:flex;align-items:center;gap:8px;color:var(--acT)}
+.claude ol{margin:4px 0 0;padding-inline-start:22px;font-size:14.5px}
+</style>
+<section class="card">
+<div class="ch"><h2><span class="num">۲</span>متن نهایی و جزوه</h2></div>
+<p class="sub">بعد از پایان، متن کامل اینجا می‌آید. می‌توانید اشتباه‌ها را درست کنید یا با میکروفون Gboard چیزی اضافه کنید.</p>
+<textarea id="final" placeholder="متن کلاس اینجا قرار می‌گیرد…"></textarea>
+<div class="row">
+<button class="btn" id="btnHtml"><svg width="18" height="18"><use href="#i-doc"/></svg>دانلود به‌صورت HTML</button>
+<button class="btn ghost" id="btnTxt"><svg width="18" height="18"><use href="#i-down"/></svg>دانلود متن</button>
+<button class="btn ghost" id="btnCopy"><svg width="18" height="18"><use href="#i-copy"/></svg>کپی</button>
+</div>
+<div class="claude">
+<h3><svg width="18" height="18"><use href="#i-spark"/></svg>ساختن جزوهٔ مرتب با Claude</h3>
+<ol><li>دکمهٔ زیر را بزنید؛ متن کلاس همراه با دستور ساختن جزوه کپی می‌شود.</li><li>در یک گفتگوی تازه با Claude جای‌گذاری (Paste) کنید و بفرستید.</li></ol>
+<div class="row"><button class="btn" id="btnClaude"><svg width="18" height="18"><use href="#i-copy"/></svg>کپی برای ساختن جزوه</button></div>
+</div>
+</section>
+
+<style>
+.help summary{font-weight:800;font-size:18px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.help h3{font-size:16px;margin:16px 0 4px}
+.help ol,.help ul{margin:0;padding-inline-start:22px}
+.help p{margin:4px 0}
+</style>
+<details class="card help">
+<summary>راهنما و نکته‌های دقت</summary>
+<h3>برای بهترین دقت</h3>
+<ul><li>گوشی یا کامپیوتر را نزدیک بلندگو بگذارید و صدای کلاس را بلند و واضح کنید؛ صدای محیط را کم کنید.</li><li>با هدفون کلاس را گوش ندهید؛ میکروفون باید صدا را بشنود.</li><li>کلماتی را که مدام اشتباه نوشته می‌شوند، در تنظیمات ← «اصلاح خودکار» بنویسید.</li></ul>
+<h3>روی کامپیوتر: صدای تمیز کلاس، بدون بلندگو</h3>
+<p>اگر بخواهید صدای خود کلاس مستقیم (نه از بلندگو) شنیده شود، صدای سیستم را به ورودی میکروفون بدهید:</p>
+<ol><li>ویندوز: در تنظیمات صدا ← Recording، گزینهٔ <b>Stereo Mix</b> را فعال کنید (یا برنامهٔ رایگان VB-Cable را نصب کنید).</li><li>در Chrome، وقتی اجازهٔ میکروفون خواست، همان Stereo Mix را انتخاب کنید (یا از نماد میکروفون در نوار آدرس).</li></ol>
+<h3>روی گوشی اندروید</h3>
+<ul><li>این صفحه را با <b>Chrome</b> باز کنید.</li><li>تشخیص گفتار مرورگر <b>فقط وقتی صفحه روشن است</b> کار می‌کند. گزینهٔ «صفحه روشن بماند» را روشن بگذارید و برای صرفه‌جویی، نور صفحه را کم کنید. اگر صفحه خاموش شد، با روشن شدن دوباره خودکار ادامه می‌دهد.</li><li>اگر گوشی بین جمله‌ها بوق کوتاهی زد، طبیعی است؛ برنامه هر جمله را جدا می‌گیرد.</li><li>اگر کلاس روی همین گوشی پخش می‌شود، ممکن است اندروید میکروفون را به برنامهٔ کلاس بدهد. بهتر است کلاس روی دستگاه دیگری (کامپیوتر یا گوشی دیگر) پخش شود و این گوشی گوش بدهد.</li><li>ذخیرهٔ فایل صدا روی بعضی گوشی‌ها با تشخیص گفتار هم‌زمان کار نمی‌کند؛ اگر خطا داد، برنامه خودش آن را خاموش می‌کند.</li></ul>
+<h3>اگر میکروفون فعال نشد</h3>
+<ol><li>صفحه را از آدرس https و در خود Chrome باز کنید، نه از مدیر فایل یا تلگرام.</li><li>در Chrome: نماد کنار نوار آدرس ← مجوزها ← میکروفون ← اجازه.</li><li>در تنظیمات گوشی: برنامه‌ها ← Chrome ← مجوزها ← میکروفون ← اجازه.</li><li>برنامهٔ «Google» روی گوشی نصب و فعال باشد؛ تشخیص گفتار اندروید از آن استفاده می‌کند.</li></ol>
+<h3>اگر پیام «اتصال به سرویس گفتار» آمد</h3>
+<p>این سرویس از سرورهای گوگل استفاده می‌کند. اگر با اینترنت شما باز نمی‌شود، با VPN امتحان کنید.</p>
+</details>
+</main>
+
+<style>
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(560px,100%);max-height:92vh;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(8,10,22,.55);backdrop-filter:blur(3px)}
+@media(max-width:600px){dialog{margin:auto 0 0;max-width:100%;border-radius:22px 22px 0 0}}
+.dh{position:sticky;top:0;background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);z-index:1}
+.dh h2{margin:0;font-size:19px}
+.db{padding:6px 18px 22px}
+.db label.f{display:block;font-weight:700;margin:14px 0 5px}
+.db input[type=text],.db select{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:44px}
+.db textarea{min-height:120px}
+.hint{color:var(--mut);font-size:13.5px;margin:4px 0 0}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 14px}
+.toast{position:fixed;inset-inline:16px;bottom:18px;margin:auto;max-width:520px;background:#141729;color:#fff;border-radius:14px;padding:12px 16px;font-weight:500;box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:50;transition:opacity .3s,transform .3s}
+.toast.off{opacity:0;transform:translateY(16px);pointer-events:none}
+.toast.bad{background:#7a1520}
+</style>
+<dialog id="sheet">
+<div class="dh"><h2>تنظیمات</h2><button class="ib" id="btnClose" aria-label="بستن"><svg width="20" height="20"><use href="#i-x"/></svg></button></div>
+<div class="db">
+<div class="g2">
+<div><label class="f" for="course">نام درس</label><input type="text" id="course" placeholder="مثلاً سیستم‌های عامل"></div>
+<div><label class="f" for="topic">موضوع جلسه</label><input type="text" id="topic" placeholder="اختیاری"></div>
+</div>
+<label class="f" for="lang">زبان کلاس</label>
+<select id="lang"><option value="fa-IR">فارسی</option><option value="en-US">انگلیسی</option><option value="ar-SA">عربی</option></select>
+<label class="f" for="fixes">اصلاح خودکار کلمات (هر خط: غلط = درست)</label>
+<textarea id="fixes" placeholder="راند رابین = Round Robin&#10;دد لاک = ددلاک&#10;دکتر احمد = دکتر احمدی"></textarea>
+<p class="hint">اگر کلمه‌ای مدام اشتباه نوشته می‌شود، شکل اشتباهش را سمت راست و شکل درستش را سمت چپ علامت = بنویسید. روی متن قبلی هم اعمال می‌شود.</p>
+<label class="f" for="gapSec">پاراگراف تازه بعد از چند ثانیه سکوت</label>
+<select id="gapSec"><option value="4">۴ ثانیه</option><option value="6" selected>۶ ثانیه</option><option value="10">۱۰ ثانیه</option></select>
+<div class="row"><button class="btn" id="btnDone">ذخیره</button></div>
+</div>
+</dialog>
+<dialog id="diag">
+<div class="dh"><h2>عیب‌یابی میکروفون</h2><button class="ib" id="diagClose" aria-label="بستن"><svg width="20" height="20"><use href="#i-x"/></svg></button></div>
+<div class="db">
+<p class="hint" style="font-size:14.5px">هر مرحله بررسی می‌شود. اگر مشکلی ماند، از این صفحه عکس بگیرید و بفرستید.</p>
+<ul id="diagList"></ul>
+<p class="hint ltr" id="diagUA" style="font-size:11px;word-break:break-all"></p>
+<div class="row"><button class="btn" id="diagAgain">بررسی دوباره</button></div>
+</div>
+</dialog>
+<style>
+#diagList{list-style:none;padding:0;margin:12px 0 0}
+#diagList li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--bg);margin-bottom:8px;font-size:15px;line-height:1.8}
+#diagList b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;margin-top:2px}
+#diagList .ok b{background:var(--ok)}#diagList .no b{background:var(--rec)}#diagList .mid b{background:#d58a00}
+#diagList small{display:block;color:var(--mut)}
+</style>
+<div class="toast off" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const fmt=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return (h?h+':':'')+p(m)+':'+p(x)};
+const mb=n=>fa((n/1048576).toFixed(1))+' مگابایت';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toLocaleDateString('fa-IR');
+const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`};
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+let tt;const toast=(m,bad)=>{const t=$('toast');t.textContent=m;t.className='toast'+(bad?' bad':'');clearTimeout(tt);tt=setTimeout(()=>t.classList.add('off'),bad?7000:3500)};
+const pill=(el,txt,cls)=>{el.textContent=txt;el.className='pill'+(cls?' '+cls:'')};
+const isAndroid=/Android/i.test(navigator.userAgent);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}ta.remove();toast(ok?msg:'کپی ممکن نشد؛ متن را دستی انتخاب کنید.',!ok)}}
+
+/* ---------- settings ---------- */
+['course','topic','lang','fixes','gapSec'].forEach(id=>{const v=LS.get('kn_'+id);if(v)$(id).value=v;$(id).addEventListener('change',()=>LS.set('kn_'+id,$(id).value))});
+['saveAudio','keepAwake'].forEach(id=>{const v=LS.get('kn_'+id);if(v!==null)$(id).checked=v==='1';$(id).addEventListener('change',()=>LS.set('kn_'+id,$(id).checked?'1':'0'))});
+if(LS.get('kn_saveAudio')===null)$('saveAudio').checked=!isAndroid;
+const sheet=$('sheet');
+$('btnSet').onclick=()=>{try{sheet.showModal()}catch(e){sheet.setAttribute('open','')}};
+$('btnClose').onclick=$('btnDone').onclick=()=>{sheet.close();applyFixesAll()};
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
+function fixList(){return $('fixes').value.split('\n').map(l=>l.split(/\s*(?:=>|→|=)\s*/)).filter(p=>p.length===2&&p[0].trim()).map(p=>[p[0].trim(),p[1].trim()])}
+function fixText(t){for(const [a,b] of fixList())t=t.split(a).join(b);return t}
+const UA=navigator.userAgent,inApp=/; wv\)|FBAN|FBAV|Instagram|Telegram|WhatsApp/i.test(UA);
+if(inApp)$('inapp').classList.remove('hide');
+if(!SR){$('noSR').classList.remove('hide');$('btnRec').disabled=true}
+else if(window.isSecureContext===false){$('insecure').classList.remove('hide');$('btnRec').disabled=true}
+
+/* ---------- live board ---------- */
+const L={paras:[],el:null,tx:null,int:null,last:-99,hasText:false,saveT:0,base:0};
+const box=$('liveBox');
+const nearBottom=()=>box.scrollHeight-box.scrollTop-box.clientHeight<90;
+const save=()=>{clearTimeout(L.saveT);L.saveT=setTimeout(()=>LS.set('kn_live',JSON.stringify(L.paras)),600)};
+function newPara(t){
+  const p=document.createElement('p'),ts=document.createElement('span'),tx=document.createElement('span');
+  ts.className='ts';ts.textContent=fmt(t);p.append(ts,tx);$('liveText').append(p);
+  L.el=p;L.tx=tx;L.hasText=false;L.paras.push({t,text:''});$('liveEmpty').classList.add('hide');
+  if(L.int)p.append(L.int);
+}
+const now=()=>L.base+(R.t0?(Date.now()-R.t0)/1000:0);
+function ensurePara(t){if(!L.el||(t-L.last>+$('gapSec').value&&L.hasText))newPara(t);L.last=t}
+function onInterim(text){
+  $('heard').textContent=text;
+  if(!text)return;
+  const stick=nearBottom();ensurePara(now());
+  if(!L.int){L.int=document.createElement('span');L.int.className='int'}
+  L.el.append(L.int);L.int.textContent=text;if(stick)box.scrollTop=box.scrollHeight;
+}
+function onFinal(text){
+  text=fixText(text.trim());if(!text)return;
+  const stick=nearBottom();ensurePara(now());
+  L.tx.append(text+' ');L.paras[L.paras.length-1].text+=text+' ';L.hasText=true;
+  if(L.int)L.int.textContent='';$('heard').textContent=text;
+  if(stick)box.scrollTop=box.scrollHeight;save();
+}
+function render(){
+  $('liveText').innerHTML='';L.el=null;L.int=null;
+  const ps=L.paras;L.paras=[];
+  ps.forEach(p=>{if(p.gap){addGap(p.gap);return}newPara(p.t);L.tx.textContent=p.text;L.paras[L.paras.length-1].text=p.text;L.hasText=!!p.text.trim()});
+  L.el=null;$('liveEmpty').classList.toggle('hide',!!ps.length);
+}
+function addGap(label){const s=document.createElement('span');s.className='gap';s.textContent=label;$('liveText').append(s);L.paras.push({gap:label});L.el=null;$('liveEmpty').classList.add('hide')}
+const liveStr=()=>L.paras.map(p=>p.gap?`— ${p.gap} —`:(p.text.trim()?`[${fmt(p.t)}] ${p.text.trim()}`:'')).filter(Boolean).join('\n\n');
+function applyFixesAll(){if(!fixList().length)return;L.paras.forEach(p=>{if(!p.gap)p.text=fixText(p.text)});render();save();if($('final').value)$('final').value=fixText($('final').value)}
+try{L.paras=JSON.parse(LS.get('kn_live')||'[]');const lp=L.paras.filter(p=>!p.gap).pop();if(lp)L.base=lp.t+1;render()}catch(e){L.paras=[]}
+$('final').value=LS.get('kn_final')||'';
+$('final').addEventListener('input',()=>LS.set('kn_final',$('final').value));
+$('btnClear').onclick=()=>{if(R.on)return toast('اول ضبط را تمام کنید.',1);if(!L.paras.length)return;
+  if($('btnClear').dataset.sure!=='1'){$('btnClear').dataset.sure='1';toast('برای پاک کردن کامل متن زنده، دوباره بزنید.');setTimeout(()=>$('btnClear').dataset.sure='',4000);return}
+  L.paras=[];L.base=0;render();LS.del('kn_live');$('btnClear').dataset.sure='';toast('متن زنده پاک شد.')};
+
+/* ---------- speech engine ---------- */
+const R={on:false,sr:null,t0:0,tick:0,raf:0,wake:null,net:0,restartT:0,stream:null,rec:null,ac:null,an:null,hiddenAt:0};
+const ST={off:['خاموش',''],start:['در حال شروع…','warn'],live:['در حال شنیدن','ok'],retry:['اتصال دوباره…','warn'],paused:['متوقف (صفحه خاموش)','warn'],bad:['خطا','bad']};
+ST.tap=['منتظر لمس شما','warn'];
+const ERR={'not-allowed':'Chrome اجازهٔ تشخیص گفتار را نداد','service-not-allowed':'سرویس تشخیص گفتار گوگل روی این دستگاه در دسترس نیست','language-not-supported':'تشخیص گفتار فارسی روی این دستگاه نصب نیست','network':'اتصال به سرور گفتار گوگل برقرار نشد','audio-capture':'میکروفون در اختیار برنامهٔ دیگری است یا پیدا نشد','no-speech':'صدایی شنیده نشد','aborted':'متوقف شد'};
+const status=s=>{const p=ST[s];pill($('livePill'),p[0],p[1])};
+function srStart(){
+  if(!R.on||document.hidden)return;
+  const r=new SR();r.lang=$('lang').value;r.continuous=!isAndroid;r.interimResults=true;r.maxAlternatives=1;
+  r.onstart=()=>{R.fails=0;R.ever=true;status('live');if(!R.audioTried&&$('saveAudio').checked){R.audioTried=true;startAudio()}};
+  r.onresult=e=>{R.net=0;let it='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)onFinal(x[0].transcript);else it+=x[0].transcript}onInterim(it)};
+  r.onerror=e=>{
+    R.lastErr=e.error;
+    if(e.error==='no-speech'||e.error==='aborted')return;
+    if(e.error==='not-allowed'&&R.ever){R.needTap=true;status('tap');$('recLabel').textContent='برای ادامه یک بار بزنید';toast('موتور گفتار مکث کرد؛ برای ادامه یک بار دکمهٔ قرمز را بزنید.',1);return}
+    if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='language-not-supported'){stopAll(true);status('bad');toast(ERR[e.error]+' — برای بررسی دقیق «عیب‌یابی» را بزنید.',1);return}
+    else if(e.error==='network'){R.net++;status('retry');if(R.net===4)toast('اتصال به سرویس گفتار گوگل برقرار نمی‌شود. اینترنت را بررسی کنید یا با VPN امتحان کنید.',1)}
+    else if(e.error==='audio-capture'){
+      if(R.stream||R.audioTried&&!R.ever){stopAudio();toast('این گوشی ضبط صدا و تشخیص گفتار را با هم اجازه نمی‌دهد؛ ذخیرهٔ فایل صدا خاموش شد.',1);$('saveAudio').checked=false;LS.set('kn_saveAudio','0')}
+      else{stopAll();toast('میکروفون در دسترس نیست؛ شاید برنامهٔ دیگری از آن استفاده می‌کند.',1);status('bad')}
+    }
+  };
+  r.onend=()=>{if(R.sr===r)R.sr=null;if(!R.on||R.needTap)return;if(document.hidden){status('paused');return}
+    clearTimeout(R.restartT);R.restartT=setTimeout(srStart,R.net?Math.min(10000,1000*R.net):isAndroid?60:150)};
+  try{r.start();R.sr=r}catch(e){R.fails=(R.fails||0)+1;if(R.fails>5){stopAll();toast('تشخیص گفتار شروع نشد: '+(e.message||e.name),1);status('bad');return}clearTimeout(R.restartT);R.restartT=setTimeout(srStart,600)}
+}
+async function startAudio(){
+  try{
+    const ms=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}});
+    R.stream=ms;
+    const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
+    const rec=new MediaRecorder(ms,mt?{mimeType:mt,audioBitsPerSecond:96000}:{}),parts=[],type=(rec.mimeType||mt||'audio/webm').split(';')[0];
+    rec.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
+    rec.onstop=()=>{if(!parts.length)return;const b=new Blob(parts,{type});R.blob=b;$('player').src=URL.createObjectURL(b);$('srcInfo').textContent=mb(b.size);$('srcUI').classList.remove('hide')};
+    rec.start(5000);R.rec=rec;
+    R.ac=new (window.AudioContext||window.webkitAudioContext)();R.an=R.ac.createAnalyser();R.an.fftSize=2048;R.ac.createMediaStreamSource(ms).connect(R.an);
+  }catch(e){R.stream=null;toast('فایل صدا ذخیره نمی‌شود، ولی متن نوشته می‌شود.',1)}
+}
+function stopAudio(){
+  try{R.rec&&R.rec.state!=='inactive'&&R.rec.stop()}catch(e){}R.rec=null;
+  if(R.stream)R.stream.getTracks().forEach(t=>t.stop());R.stream=null;
+  try{R.ac&&R.ac.close()}catch(e){}R.ac=null;R.an=null;
+}
+$('btnSaveAudio').onclick=()=>{if(R.blob)dl(R.blob,'class_'+stamp()+'.'+(/mp4/.test(R.blob.type)?'m4a':'webm'))};
+
+function startAll(){
+  if(R.on)return;
+  R.on=true;R.net=0;R.ever=false;R.needTap=false;R.audioTried=false;R.fails=0;status('start');
+  if(L.paras.some(p=>!p.gap&&p.text.trim()))addGap('ادامه — '+new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}));
+  R.t0=Date.now();srStart();
+  R.tick=setInterval(()=>{$('timer').textContent=fmt((Date.now()-R.t0)/1000)},500);
+  if($('keepAwake').checked)wakeOn();
+  draw();setUI(true);
+}
+function stopAll(silent){
+  if(!R.on)return;R.needTap=false;
+  R.on=false;clearTimeout(R.restartT);
+  const r=R.sr;R.sr=null;try{r&&r.stop()}catch(e){}
+  L.base=now();
+  stopAudio();clearInterval(R.tick);cancelAnimationFrame(R.raf);
+  try{R.wake&&R.wake.release()}catch(e){}R.wake=null;R.t0=0;
+  setTimeout(()=>{if(L.int)L.int.textContent='';$('heard').textContent='';
+    const s=liveStr();if(s){$('final').value=s;LS.set('kn_final',s)}status('off')},1200);
+  setUI(false);if(!silent)toast('تمام شد. متن در بخش «متن نهایی» آماده است.');
+}
+async function wakeOn(){try{R.wake=await navigator.wakeLock.request('screen')}catch(e){}}
+function setUI(on){
+  $('btnRec').classList.toggle('on',on);$('btnRec').setAttribute('aria-label',on?'پایان':'شروع');
+  $('recIcon').innerHTML=on?'<use href="#i-stop"/>':'<use href="#i-mic"/>';
+  $('recLabel').textContent=on?'در حال نوشتن — برای پایان بزنید':'برای شروع نوشتن بزنید';
+  pill($('pill'),on?'در حال ضبط':'آماده',on?'rec':'');
+  $('saveAudio').disabled=on;
+}
+function draw(){
+  const cv=$('wave'),cx=cv.getContext('2d');let buf=null,ph=0;
+  const loop=()=>{
+    if(!R.on){cx.clearRect(0,0,cv.width,cv.height);return}
+    const w=cv.clientWidth,h=cv.clientHeight,dpr=devicePixelRatio||1;
+    if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+    cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,w,h);
+    const n=Math.max(16,Math.floor(w/7));ph+=0.06;
+    if(R.an&&(!buf||buf.length!==R.an.fftSize))buf=new Float32Array(R.an.fftSize);
+    if(R.an)R.an.getFloatTimeDomainData(buf);
+    const act=$('heard').textContent?1:0;
+    for(let i=0;i<n;i++){
+      let m;
+      if(R.an){const st=Math.floor(buf.length/n);m=0;for(let j=i*st;j<(i+1)*st;j++){const a=Math.abs(buf[j]);if(a>m)m=a}}
+      else m=act*0.12*(0.5+0.5*Math.sin(ph+i*0.45))*(0.6+0.4*Math.sin(ph*1.7+i));
+      const bh=Math.max(3,Math.min(h,m*h*2.4));cx.fillStyle=m>0.02?'#8f9bff':'rgba(197,203,247,.35)';
+      cx.beginPath();cx.roundRect?cx.roundRect(i*7+1,(h-bh)/2,4,bh,2):cx.rect(i*7+1,(h-bh)/2,4,bh);cx.fill();
+    }
+    R.raf=requestAnimationFrame(loop);
+  };loop();
+}
+$('btnRec').onclick=()=>{if(R.on&&R.needTap){R.needTap=false;$('recLabel').textContent='در حال نوشتن — برای پایان بزنید';srStart();return}R.on?stopAll():startAll()};
+document.addEventListener('visibilitychange',()=>{
+  if(!R.on)return;
+  if(document.hidden){R.hiddenAt=now();try{R.sr&&R.sr.stop()}catch(e){}status('paused')}
+  else{
+    const gone=now()-R.hiddenAt;if(gone>5)addGap(`صفحه خاموش بود (${fa(fmt(gone))})`);
+    if($('keepAwake').checked)wakeOn();srStart();draw();
+  }
+});
+addEventListener('beforeunload',e=>{if(R.on){e.preventDefault();e.returnValue=''}});
+
+/* ---------- diagnostics ---------- */
+const dg=$('diag');
+function dItem(state,title,tip){const li=document.createElement('li');li.className=state;const b=document.createElement('b');b.textContent=state==='ok'?'✓':state==='no'?'✕':'!';const s=document.createElement('span');s.textContent=title;if(tip){const sm=document.createElement('small');sm.textContent=tip;s.append(sm)}li.append(b,s);$('diagList').append(li);return li}
+function srTest(){return new Promise(res=>{
+  if(!SR)return res({err:'unsupported'});
+  let r,done=false;const fin=v=>{if(done)return;done=true;try{r.abort()}catch(e){}res(v)};
+  try{r=new SR();r.lang=$('lang').value;r.interimResults=true;r.continuous=false;
+    r.onstart=()=>setTimeout(()=>fin({ok:true}),1200);r.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')fin({ok:true});else fin({err:e.error})};
+    r.start()}catch(e){fin({err:e.name+': '+e.message})}
+  setTimeout(()=>fin({err:'timeout'}),8000);
+})}
+function runDiag(){
+  if(R.on)stopAll(true);
+  $('diagList').innerHTML='';$('diagUA').textContent=UA;
+  const pending=srTest();
+  try{dg.showModal()}catch(e){dg.setAttribute('open','')}
+  (async()=>{
+    const isChrome=/Chrome\//.test(UA)&&!/Edg\/|OPR\/|SamsungBrowser|YaBrowser/.test(UA);
+    if(inApp)dItem('no','صفحه داخل یک برنامهٔ دیگر باز شده','از منوی ⋮ گزینهٔ «باز کردن در Chrome» را بزنید. داخل تلگرام، واتساپ یا مدیر فایل، میکروفون کار نمی‌کند.');
+    else dItem(isChrome?'ok':'mid',isChrome?'مرورگر: Chrome':'مرورگر Chrome نیست',isChrome?'':'تشخیص گفتار فقط در Google Chrome مطمئن کار می‌کند.');
+    dItem(window.isSecureContext?'ok':'no',window.isSecureContext?'آدرس صفحه امن است':'آدرس صفحه امن (https) نیست',window.isSecureContext?'':'فایل از حافظهٔ گوشی باز شده. باید از یک لینک https باز شود (مثلاً Netlify یا GitHub Pages).');
+    dItem(SR?'ok':'no',SR?'موتور تشخیص گفتار در مرورگر هست':'این مرورگر تشخیص گفتار ندارد',SR?'':'Google Chrome را نصب یا به‌روز کنید.');
+    try{const ps=await navigator.permissions.query({name:'microphone'});
+      dItem(ps.state==='granted'?'ok':ps.state==='denied'?'no':'mid',ps.state==='granted'?'مجوز میکروفون برای این صفحه داده شده':ps.state==='denied'?'مجوز میکروفون برای این صفحه بسته است':'مجوز میکروفون هنوز پرسیده نشده',
+        ps.state==='denied'?'روی نماد کنار نوار آدرس بزنید ← مجوزها ← میکروفون ← اجازه. اگر نبود: تنظیمات Chrome ← تنظیمات سایت ← میکروفون.':'')}catch(e){}
+    const wait=dItem('mid','در حال آزمایش موتور گفتار…','');
+    const r=await pending;wait.remove();
+    if(r.ok)dItem('ok','موتور گفتار با موفقیت شروع شد','اگر باز هم متن نوشته نمی‌شود، نزدیک میکروفون واضح صحبت کنید.');
+    else{const tip={'not-allowed':'Chrome اجازه نداد. مطمئن شوید صفحه در خود Chrome و با لینک https باز شده و مجوز میکروفون سایت «اجازه» است.','service-not-allowed':'تشخیص گفتار گوگل روی گوشی فعال نیست: برنامهٔ «Google» را از Play Store نصب یا به‌روز و فعال کنید؛ در تنظیمات گوشی ← زبان و ورودی ← تشخیص گفتار، سرویس گوگل را انتخاب کنید. اگر درست است، با VPN امتحان کنید.','language-not-supported':'در برنامهٔ Google ← تنظیمات ← صدا، زبان فارسی را اضافه کنید.','network':'سرور گفتار گوگل در دسترس نیست؛ با VPN امتحان کنید.','audio-capture':'برنامهٔ دیگری (مثلاً برنامهٔ کلاس) میکروفون را گرفته است.','timeout':'موتور گفتار پاسخی نداد؛ صفحه را دوباره باز کنید و فقط در Chrome امتحان کنید.'}[r.err]||'';
+      dItem('no','موتور گفتار شروع نشد ('+(ERR[r.err]||r.err)+')',tip+' [کد: '+r.err+']')}
+    try{const ms=await navigator.mediaDevices.getUserMedia({audio:true});
+      const ac=new (window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();ac.createMediaStreamSource(ms).connect(an);
+      const buf=new Float32Array(an.fftSize);let pk=0;const t0=Date.now();
+      await new Promise(rs=>{const f=()=>{an.getFloatTimeDomainData(buf);for(const v of buf)pk=Math.max(pk,Math.abs(v));Date.now()-t0<1500?setTimeout(f,50):rs()};f()});
+      ms.getTracks().forEach(t=>t.stop());ac.close();
+      dItem(pk>0.003?'ok':'mid',pk>0.003?'میکروفون صدا را می‌گیرد':'میکروفون باز شد ولی صدایی نگرفت',pk>0.003?'':'ممکن است برنامهٔ دیگری میکروفون را گرفته باشد یا میکروفون اشتباهی انتخاب شده باشد.');
+    }catch(e){dItem('no','دسترسی مستقیم به میکروفون ممکن نشد ('+e.name+')',e.name==='NotAllowedError'?'مجوز میکروفون برای Chrome یا این سایت بسته است: تنظیمات گوشی ← برنامه‌ها ← Chrome ← مجوزها ← میکروفون.':e.name==='NotReadableError'?'برنامهٔ دیگری میکروفون را در اختیار دارد؛ آن را ببندید.':'')}
+  })();
+}
+$('btnDiag').onclick=runDiag;$('diagAgain').onclick=runDiag;$('diagClose').onclick=()=>dg.close();
+
+/* ---------- export ---------- */
+const title=()=>[$('course').value.trim()||'متن کلاس',$('topic').value.trim()].filter(Boolean).join(' — ');
+$('btnTxt').onclick=()=>{const t=$('final').value.trim();if(t)dl(new Blob([t],{type:'text/plain;charset=utf-8'}),'matn_'+stamp()+'.txt');else toast('متنی وجود ندارد.',1)};
+$('btnCopy').onclick=()=>{const t=$('final').value.trim();if(t)copy(t,'متن کپی شد.')};
+$('btnHtml').onclick=()=>{
+  const t=$('final').value.trim();if(!t)return toast('متنی وجود ندارد.',1);
+  const body=t.split(/\n\s*\n/).map(p=>{const m=p.match(/^\[(\d[\d:]*)\]\s*([\s\S]*)$/);if(m)return `<p><span class="ts">${esc(m[1])}</span>${esc(m[2]).replace(/\n/g,'<br>')}</p>`;if(/^—.*—$/.test(p.trim()))return `<div class="gap">${esc(p.trim().replace(/^—\s*|\s*—$/g,''))}</div>`;return `<p>${esc(p).replace(/\n/g,'<br>')}</p>`}).join('\n');
+  const doc=`<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title())}</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f9,#0a0c16);--card:light-dark(#fff,#141729);--ink:light-dark(#121420,#e8e9f3);--mut:light-dark(#5d6275,#9ea2b8);--ac2:light-dark(#eceeff,#1f2350);--acT:light-dark(#2b3ae0,#a3abff)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/2.1 Vazirmatn,Tahoma,sans-serif}
+.w{max-width:820px;margin:auto;padding:24px 16px 60px}.hero{background:radial-gradient(130% 90% at 50% 0%,#1d2668,#0f1326 62%);color:#fff;border-radius:22px;padding:26px 22px}
+.hero h1{margin:0;font-size:30px;line-height:1.3}.hero p{margin:6px 0 0;opacity:.8}.pb{font:inherit;font-weight:700;margin-top:12px;padding:8px 16px;border-radius:10px;border:0;background:#fff;color:#0f1326;cursor:pointer}
+.doc{background:var(--card);border-radius:22px;padding:20px 22px;margin-top:16px}.doc p{margin:0 0 14px}
+.ts{display:inline-block;direction:ltr;font-size:12.5px;font-weight:700;background:var(--ac2);color:var(--acT);border-radius:7px;padding:0 7px;margin-left:8px;vertical-align:2px}
+.gap{text-align:center;color:var(--mut);font-size:14px;margin:6px 0 14px}@media print{.pb{display:none}.hero{background:none;color:#000;padding:0}body{background:#fff}.doc{padding:0}}</style></head>
+<body><div class="w"><div class="hero"><h1>${esc(title())}</h1><p>تاریخ: ${esc(today())}</p><button class="pb" onclick="print()">چاپ یا ذخیره به PDF</button></div><div class="doc">${body}</div></div></body></html>`;
+  dl(new Blob([doc],{type:'text/html;charset=utf-8'}),'kelas_'+stamp()+'.html');
+};
+$('btnClaude').onclick=()=>{
+  const t=$('final').value.trim();if(!t)return toast('اول متن کلاس را آماده کنید.',1);
+  const c=$('course').value.trim(),tp=$('topic').value.trim();
+  const prompt=`این متن، پیاده‌شدهٔ خودکار یک جلسهٔ کلاس${c?` درس «${c}»`:''}${tp?` با موضوع «${tp}»`:''} است. چون با تشخیص گفتار خودکار نوشته شده، ممکن است بعضی کلمات اشتباه شنیده شده یا علامت‌گذاری نداشته باشد.
+
+لطفاً از آن یک جزوهٔ کامل و مرتب فارسی بساز، برای دانشجویی که می‌خواهد با آن برای امتحان بخواند:
+- همهٔ مطالب درس را پوشش بده: هر مفهوم، تعریف، توضیح، مثال، عدد، فرمول و مرحله، به ترتیب کلاس. کامل بودن از کوتاه بودن مهم‌تر است.
+- فقط از محتوای همین متن استفاده کن و چیزی از بیرون اضافه نکن. اشتباه‌های آشکار تشخیص گفتار را از روی متن درست کن؛ هر جا مطمئن نیستی، «(نیاز به بررسی)» بگذار.
+- ساختار: خلاصهٔ جلسه، فهرست مطالب، بخش‌های اصلی با تیتر، تعریف‌ها در کادر جدا، نکته‌هایی که استاد تأکید کرد یا گفت در امتحان می‌آید با برچسب «نکتهٔ مهم»، جدول اصطلاحات کلیدی (اصطلاح، معادل انگلیسی، توضیح)، تکالیف و اطلاعیه‌ها (اگر گفته شد)، و ۵ تا ۱۰ سؤال مرور با پاسخ.
+
+متن کلاس:
+"""
+${t}
+"""`;
+  copy(prompt,'کپی شد. حالا در گفتگو با Claude جای‌گذاری کنید و بفرستید.');
+};
+}
+</script>
+</body>
+</html>
